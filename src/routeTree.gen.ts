@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ParlamentRouteImport } from './routes/parlament'
+import { Route as PartieRouteImport } from './routes/partie'
+import { Route as SondazeRouteImport } from './routes/sondaze'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParlamentRoute = ParlamentRouteImport.update({
+  id: '/parlament',
+  path: '/parlament',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartieRoute = PartieRouteImport.update({
+  id: '/partie',
+  path: '/partie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SondazeRoute = SondazeRouteImport.update({
+  id: '/sondaze',
+  path: '/sondaze',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/parlament': typeof ParlamentRoute
+  '/partie': typeof PartieRoute
+  '/sondaze': typeof SondazeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/parlament': typeof ParlamentRoute
+  '/partie': typeof PartieRoute
+  '/sondaze': typeof SondazeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/parlament': typeof ParlamentRoute
+  '/partie': typeof PartieRoute
+  '/sondaze': typeof SondazeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/parlament' | '/partie' | '/sondaze'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/parlament' | '/partie' | '/sondaze'
+  id: '__root__' | '/' | '/parlament' | '/partie' | '/sondaze'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ParlamentRoute: typeof ParlamentRoute
+  PartieRoute: typeof PartieRoute
+  SondazeRoute: typeof SondazeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parlament': {
+      id: '/parlament'
+      path: '/parlament'
+      fullPath: '/parlament'
+      preLoaderRoute: typeof ParlamentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partie': {
+      id: '/partie'
+      path: '/partie'
+      fullPath: '/partie'
+      preLoaderRoute: typeof PartieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sondaze': {
+      id: '/sondaze'
+      path: '/sondaze'
+      fullPath: '/sondaze'
+      preLoaderRoute: typeof SondazeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ParlamentRoute: ParlamentRoute,
+  PartieRoute: PartieRoute,
+  SondazeRoute: SondazeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

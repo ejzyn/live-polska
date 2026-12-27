@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Hand-maintained political figures (parties, polls, Senate) live only in `src/lib/politics/data.ts` with date and source, so updates happen in one place.
+- Sejm club counts come from api.sejm.gov.pl through a server function with a bundled fallback, so seats stay current and pages still render when the API is down.
