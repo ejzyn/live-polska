@@ -4,19 +4,8 @@ import type { Club } from "@/lib/politics/data";
 import { clubColor, hemicycle, sortClubs, totalSeats } from "@/lib/politics/seats";
 import { cn } from "@/lib/utils";
 
-/**
- * Półkole z mandatami. `selected` wyróżnia wybrane kluby (kalkulator);
- * bez niego wyróżnienie działa po najechaniu lub dotknięciu legendy.
- */
-export function ParliamentChart({
-  clubs,
-  chamber,
-  selected,
-}: {
-  clubs: Club[];
-  chamber: "Sejm" | "Senat";
-  selected?: string[];
-}) {
+/** Półkole z mandatami. Klub wyróżnia się po najechaniu lub dotknięciu legendy. */
+export function ParliamentChart({ clubs, chamber }: { clubs: Club[]; chamber: "Sejm" | "Senat" }) {
   const [focus, setFocus] = useState<string | null>(null);
   const sorted = useMemo(() => sortClubs(clubs), [clubs]);
   const total = totalSeats(sorted);
@@ -25,12 +14,8 @@ export function ParliamentChart({
   const radius = 490 / (1 + layout.dot);
   const owners = sorted.flatMap((c) => Array.from({ length: c.seats }, () => c.id));
 
-  const picked = selected && selected.length > 0 ? selected : focus ? [focus] : null;
-  const pickedSeats = picked ? totalSeats(sorted.filter((c) => picked.includes(c.id))) : total;
-  const focusedLabel = !selected && focus ? sorted.find((c) => c.id === focus)?.label : null;
-  const caption = selected?.length
-    ? "wybrane mandaty"
-    : (focusedLabel ?? (chamber === "Sejm" ? "posłów" : "senatorów"));
+  const focused = sorted.find((c) => c.id === focus);
+  const caption = focused?.label ?? (chamber === "Sejm" ? "posłów" : "senatorów");
 
   return (
     <figure>
@@ -51,13 +36,13 @@ export function ParliamentChart({
               style={{ fill: clubColor(id) }}
               className={cn(
                 "transition-opacity duration-200",
-                picked && !picked.includes(id) && "opacity-15",
+                focused && focused.id !== id && "opacity-15",
               )}
             />
           );
         })}
         <text x="500" y="468" textAnchor="middle" className="display fill-foreground text-[88px]">
-          {pickedSeats}
+          {focused?.seats ?? total}
         </text>
         <text
           x="500"
@@ -78,7 +63,7 @@ export function ParliamentChart({
                 type="button"
                 className={cn(
                   "flex w-full items-center gap-2 py-2 text-left text-sm transition-opacity",
-                  picked && !picked.includes(c.id) && "opacity-45",
+                  focused && focused.id !== c.id && "opacity-45",
                 )}
                 onPointerEnter={(e) => e.pointerType === "mouse" && setFocus(c.id)}
                 onPointerLeave={(e) => e.pointerType === "mouse" && setFocus(null)}

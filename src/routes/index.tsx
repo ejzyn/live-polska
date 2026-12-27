@@ -73,7 +73,7 @@ function Home() {
         <div>
           <ParliamentChart clubs={sejm.clubs} chamber="Sejm" />
           <Link to="/parlament" className="cta mt-6">
-            Senat i kalkulator koalicji <ArrowRight className="size-4" />
+            Zobacz też Senat <ArrowRight className="size-4" />
           </Link>
         </div>
       </section>

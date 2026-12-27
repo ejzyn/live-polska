@@ -73,16 +73,6 @@ export const totalSeats = (clubs: Club[]) => clubs.reduce((sum, c) => sum + c.se
 export const seatsOf = (clubs: Club[], ids: string[]) =>
   totalSeats(clubs.filter((c) => ids.includes(c.id)));
 
-export const SEJM_THRESHOLDS = [
-  { seats: 231, label: "Większość bezwzględna", hint: "np. wotum nieufności dla rządu" },
-  { seats: 276, label: "Większość 3/5", hint: "odrzucenie weta przy pełnej sali" },
-  { seats: 307, label: "Większość 2/3", hint: "zmiana konstytucji, skrócenie kadencji" },
-];
-
-export const SENATE_THRESHOLDS = [
-  { seats: 51, label: "Większość bezwzględna", hint: "przy pełnym składzie 100 senatorów" },
-];
-
 export interface SeatPoint {
   x: number;
   y: number;
