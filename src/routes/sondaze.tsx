@@ -80,7 +80,7 @@ function Polls() {
 
         <aside className="space-y-8">
           <div className="border-t-4 border-primary pt-4">
-            <h2 className="display text-xl uppercase">Metryczka</h2>
+            <h2 className="display text-xl uppercase">O sondażu</h2>
             <dl className="mt-3 text-sm">
               {[
                 ["Pracownia", poll.pollster],
