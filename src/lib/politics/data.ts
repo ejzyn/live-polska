@@ -195,6 +195,16 @@ export const SENATE: Club[] = [
   { id: "PiS", label: "PiS", seats: 31 },
 ];
 
+/** Jeden sondaż w postaci używanej do liczenia średniej. */
+export interface RawPoll {
+  pollster: string;
+  url: string;
+  /** Ostatni dzień badania, RRRR-MM-DD. */
+  end: string;
+  results: Partial<Record<PartyId, number>>;
+  dontKnow: number;
+}
+
 export interface Poll {
   id: string;
   pollster: string;
@@ -230,8 +240,9 @@ export const POLLS: Poll[] = [
       razem: 4.1,
       pl2050: 3.6,
       psl: 3.2,
+      volt: 0.2,
     },
-    others: 0.9,
+    others: 0.7,
     note: "To pierwszy sondaż tej pracowni w zestawieniu, warto porównać go z innymi.",
   },
   {
