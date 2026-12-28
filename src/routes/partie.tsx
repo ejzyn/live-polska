@@ -2,8 +2,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { PageHeading } from "@/components/page-heading";
-import { PARTIES, POLLS } from "@/lib/politics/data";
-import { formatPercent } from "@/lib/politics/seats";
+import { POLLS } from "@/lib/politics/data";
+import { formatPercent, partiesBySeats } from "@/lib/politics/seats";
 import { sejmQuery } from "@/lib/sejm.functions";
 
 const TITLE = "Partie polityczne w Polsce – Live Polska";
@@ -38,9 +38,7 @@ function Parties() {
       </PageHeading>
 
       <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {PARTIES.map((party) => {
-          const seats =
-            party.sejmFixed ?? sejm.clubs.find((c) => c.id === party.sejmClub)?.seats ?? 0;
+        {partiesBySeats(sejm.clubs).map(({ party, seats }) => {
           // Najnowszy sondaż, w którego wynikach partia w ogóle występuje.
           const source = POLLS.find((p) => p.results[party.id] !== undefined);
           const support = source?.results[party.id];

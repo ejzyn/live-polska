@@ -6,6 +6,8 @@ import {
   blocSupport,
   hemicycle,
   normalizeClubs,
+  partiesBySeats,
+  pollRest,
   seatsOf,
   totalSeats,
 } from "@/lib/politics/seats";
@@ -36,8 +38,27 @@ describe("parlament", () => {
 });
 
 describe("sondaże", () => {
-  it("sumuje poparcie bloku", () => {
+  it("wlicza Razem i Volt do opozycji", () => {
     const ipc = POLLS.find((p) => p.id === "ipc");
-    expect(ipc && blocSupport(ipc, "right")).toBe(47.6);
+    // PiS 22,5 + Konfederacja 10,6 + KKP 7,8 + Rozwój Plus 6,7 + Razem 4,1 + Volt 0,2
+    expect(ipc && blocSupport(ipc, "opp")).toBe(51.9);
+  });
+
+  it("zbiera w Reszcie inne partie, niezdecydowanych i odmowy, gdy sondaż je ma", () => {
+    const rest = (id: string) => {
+      const poll = POLLS.find((p) => p.id === id);
+      return poll && pollRest(poll);
+    };
+    expect(rest("cbos")?.total).toBe(18.4);
+    expect(rest("pollster")).toBeNull();
+  });
+});
+
+describe("partie", () => {
+  it("ustawia od największej do najmniejszej liczby posłów i senatorów", () => {
+    const totals = partiesBySeats(SEJM_SNAPSHOT).map((p) => p.total);
+    expect(totals).toEqual([...totals].sort((a, b) => b - a));
+    expect(partiesBySeats(SEJM_SNAPSHOT)[0]?.party.id).toBe("ko");
+    expect(partiesBySeats(SEJM_SNAPSHOT).at(-1)?.party.id).toBe("volt");
   });
 });

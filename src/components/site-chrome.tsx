@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 
-import { ThemeToggle } from "@/components/theme-toggle";
 import { DATA_DATE } from "@/lib/politics/data";
 
 const NAV = [
@@ -27,12 +26,9 @@ export function SiteHeader() {
           <Mark />
           <span className="display text-base uppercase tracking-tight">Live Polska</span>
         </Link>
-        <div className="ml-auto sm:order-last">
-          <ThemeToggle />
-        </div>
         <nav
           aria-label="Główne menu"
-          className="order-last -mx-1 flex w-full justify-between sm:order-none sm:mx-0 sm:w-auto sm:justify-start sm:gap-6"
+          className="-mx-1 flex w-full justify-between sm:mx-0 sm:w-auto sm:justify-start sm:gap-6"
         >
           {NAV.map((item) => (
             <Link

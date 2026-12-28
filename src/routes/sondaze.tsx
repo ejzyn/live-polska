@@ -4,7 +4,7 @@ import { z } from "zod";
 import { PageHeading } from "@/components/page-heading";
 import { PollBars } from "@/components/poll-bars";
 import { PARTIES, POLLS } from "@/lib/politics/data";
-import { blocSupport, formatPercent } from "@/lib/politics/seats";
+import { blocSupport, formatPercent, pollRest } from "@/lib/politics/seats";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Sondaże partyjne – Live Polska";
@@ -32,10 +32,10 @@ function Polls() {
   if (!poll) return null;
 
   const blocs = [
-    { label: "Partie koalicji rządzącej", value: blocSupport(poll, "gov") },
-    { label: "PiS, Rozwój Plus i obie Konfederacje", value: blocSupport(poll, "right") },
-    { label: "Razem i Volt", value: blocSupport(poll, "other") },
+    { label: "Koalicja rządząca", value: blocSupport(poll, "gov") },
+    { label: "Opozycja", value: blocSupport(poll, "opp") },
   ];
+  const rest = pollRest(poll);
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -87,11 +87,6 @@ function Polls() {
                 ["Zleceniodawca", poll.client],
                 ["Termin", poll.dates],
                 ["Próba", `${poll.sample} osób`],
-                ["Inne partie", poll.others !== undefined ? formatPercent(poll.others) : undefined],
-                [
-                  "Niezdecydowani",
-                  poll.undecided !== undefined ? formatPercent(poll.undecided) : undefined,
-                ],
               ].map(([label, value]) =>
                 value ? (
                   <div key={label} className="flex justify-between gap-4 border-t py-2">
@@ -110,6 +105,20 @@ function Polls() {
             >
               Źródło: {poll.sourceLabel}
             </a>
+            {rest ? (
+              <dl className="mt-5 text-sm">
+                <div className="flex justify-between gap-4 border-t py-2 font-bold">
+                  <dt>Reszta</dt>
+                  <dd>{formatPercent(rest.total)}</dd>
+                </div>
+                {rest.items.map((item) => (
+                  <div key={item.label} className="flex justify-between gap-4 border-t py-2 pl-4">
+                    <dt className="text-muted-foreground">{item.label}</dt>
+                    <dd className="font-semibold">{formatPercent(item.value)}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </div>
 
           <div className="border-t-4 border-foreground pt-4">
@@ -131,8 +140,8 @@ function Polls() {
         </aside>
       </div>
 
-      <section className="mt-16" aria-labelledby="compare">
-        <h2 id="compare" className="display text-2xl uppercase sm:text-3xl">
+      <section className="mt-16 scroll-mt-28" aria-labelledby="compare-title" id="compare">
+        <h2 id="compare-title" className="display text-2xl uppercase sm:text-3xl">
           Zestawienie
         </h2>
         <div className="mt-4 overflow-x-auto border-y">

@@ -87,8 +87,8 @@ function Home() {
               {poll.pollster}, {poll.dates}, próba {poll.sample} osób. Linia przerywana to próg
               wyborczy 5% (dla koalicji 8%).
             </p>
-            <Link to="/sondaze" className="cta mt-6">
-              Porównaj sondaże <ArrowRight className="size-4" />
+            <Link to="/sondaze" hash="compare" className="cta mt-6">
+              Zobacz wcześniejsze sondaże <ArrowRight className="size-4" />
             </Link>
           </div>
           <div>
@@ -113,7 +113,12 @@ function Home() {
           ))}
         </dl>
         <div className="mt-8 flex flex-col gap-4 bg-primary p-6 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <p className="display text-2xl uppercase sm:text-3xl">Wybory parlamentarne: 2027</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p className="display text-2xl uppercase sm:text-3xl">Wybory parlamentarne: 2027</p>
+            <span className="border-2 border-primary-foreground px-2 py-1 text-xs font-bold uppercase tracking-widest">
+              Następne wybory
+            </span>
+          </div>
           <p className="max-w-sm text-sm font-medium">
             Głosowanie do Sejmu i Senatu musi odbyć się najpóźniej 11 listopada 2027 roku.
           </p>

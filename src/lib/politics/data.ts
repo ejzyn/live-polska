@@ -8,7 +8,7 @@ export const DATA_DATE = "27 grudnia 2026";
 export type PartyId =
   "ko" | "pis" | "konf" | "kkp" | "lewica" | "razem" | "psl" | "pl2050" | "volt" | "uc" | "rplus";
 
-export type Bloc = "gov" | "right" | "other";
+export type Bloc = "gov" | "opp";
 
 export interface Party {
   id: PartyId;
@@ -22,6 +22,11 @@ export interface Party {
   /** Liczba posłów, gdy partia nie ma własnego klubu o tej samej nazwie. */
   sejmFixed?: number;
   sejmNote: string;
+  /**
+   * Senatorowie przypisani do samej partii. PSL i Polska 2050 nie mają tej liczby:
+   * siedzą we wspólnym klubie Trzecia Droga, a podziału nie mamy w źródle.
+   */
+  senators?: number;
   senate: string;
   about: string;
 }
@@ -36,6 +41,7 @@ export const PARTIES: Party[] = [
     bloc: "gov",
     sejmClub: "KO",
     sejmNote: "klub KO",
+    senators: 42,
     senate: "42 senatorów",
     about: "Centrowe i proeuropejskie ugrupowanie premiera, główna siła rządu.",
   },
@@ -45,9 +51,10 @@ export const PARTIES: Party[] = [
     name: "Prawo i Sprawiedliwość",
     leader: "Jarosław Kaczyński",
     color: "var(--party-pis)",
-    bloc: "right",
+    bloc: "opp",
     sejmClub: "PiS",
     sejmNote: "klub PiS",
+    senators: 31,
     senate: "31 senatorów",
     about:
       "Konserwatywna prawica, największa partia opozycyjna. Kandydatem na premiera jest Przemysław Czarnek.",
@@ -58,7 +65,7 @@ export const PARTIES: Party[] = [
     name: "Konfederacja Wolność i Niepodległość",
     leader: "Sławomir Mentzen i Krzysztof Bosak",
     color: "var(--party-konf)",
-    bloc: "right",
+    bloc: "opp",
     sejmClub: "Konfederacja",
     sejmNote: "klub Konfederacji",
     senate: "brak własnego klubu",
@@ -70,7 +77,7 @@ export const PARTIES: Party[] = [
     name: "Konfederacja Korony Polskiej",
     leader: "Grzegorz Braun",
     color: "var(--party-kkp)",
-    bloc: "right",
+    bloc: "opp",
     sejmClub: "Konfederacja_KP",
     sejmNote: "koło KKP",
     senate: "brak własnego klubu",
@@ -85,6 +92,7 @@ export const PARTIES: Party[] = [
     bloc: "gov",
     sejmClub: "Lewica",
     sejmNote: "klub Lewicy (z PPS i Unią Pracy)",
+    senators: 8,
     senate: "8 senatorów w klubie Lewicy",
     about: "Socjaldemokracja współtworząca rząd: prawa socjalne, świeckie państwo.",
   },
@@ -94,7 +102,7 @@ export const PARTIES: Party[] = [
     name: "Partia Razem",
     leader: "Aleksandra Owca i Adrian Zandberg",
     color: "var(--party-razem)",
-    bloc: "other",
+    bloc: "opp",
     sejmClub: "Razem",
     sejmNote: "koło Razem",
     senate: "brak własnego klubu",
@@ -130,7 +138,7 @@ export const PARTIES: Party[] = [
     name: "Volt Polska",
     leader: "Joanna Mucha",
     color: "var(--party-volt)",
-    bloc: "other",
+    bloc: "opp",
     sejmFixed: 1,
     sejmNote: "posłanka niezrzeszona",
     senate: "brak własnego klubu",
@@ -146,6 +154,7 @@ export const PARTIES: Party[] = [
     bloc: "gov",
     sejmFixed: 11,
     sejmNote: "posłowie partii w klubie Centrum",
+    senators: 4,
     senate: "4 senatorów w klubie Nowa Polska – Centrum",
     about: "Centrowo-liberalna partia powstała w lipcu 2026, należy do koalicji rządzącej.",
   },
@@ -155,9 +164,10 @@ export const PARTIES: Party[] = [
     name: "Rozwój Plus",
     leader: "Mateusz Morawiecki",
     color: "var(--party-rplus)",
-    bloc: "right",
+    bloc: "opp",
     sejmClub: "RozwojPlus",
     sejmNote: "klub Rozwój Plus",
+    senators: 2,
     senate: "2 senatorów",
     about: "Środowisko byłego premiera Morawieckiego, które w 2026 roku odłączyło się od PiS.",
   },
@@ -217,6 +227,8 @@ export interface Poll {
   results: Partial<Record<PartyId, number>>;
   others?: number;
   undecided?: number;
+  /** Odmowy odpowiedzi. */
+  refused?: number;
   note?: string;
 }
 
@@ -229,7 +241,7 @@ export const POLLS: Poll[] = [
     sample: 960,
     sourceLabel: "zestawienie sondaży (Wikipedia)",
     sourceUrl:
-      "https://en.wikipedia.org/wiki/Opinion_polling_for_the_next_Polish_parliamentary_election",
+      "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Polish_parliamentary_election",
     results: {
       ko: 32.8,
       pis: 22.5,
@@ -243,11 +255,10 @@ export const POLLS: Poll[] = [
       volt: 0.2,
     },
     others: 0.7,
-    note: "To pierwszy sondaż tej pracowni w zestawieniu, warto porównać go z innymi.",
   },
   {
     id: "united",
-    pollster: "United Surveys",
+    pollster: "United Surveys by IBRiS",
     client: "Wirtualna Polska",
     dates: "18–19 grudnia 2026",
     sample: 1000,
@@ -288,7 +299,6 @@ export const POLLS: Poll[] = [
       pl2050: 1.3,
       uc: 0.1,
     },
-    others: 0.1,
   },
   {
     id: "cbos",
@@ -311,6 +321,6 @@ export const POLLS: Poll[] = [
     },
     others: 0.5,
     undecided: 15.6,
-    note: "Dodatkowo 2,3% badanych odmówiło odpowiedzi.",
+    refused: 2.3,
   },
 ];

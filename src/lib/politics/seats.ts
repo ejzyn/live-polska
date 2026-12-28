@@ -1,4 +1,4 @@
-import { PARTIES, type Bloc, type Club, type Poll } from "./data";
+import { PARTIES, type Bloc, type Club, type Party, type Poll } from "./data";
 
 /** Kolejność klubów na sali, od lewej do prawej. */
 const SEATING = [
@@ -116,6 +116,29 @@ export function blocSupport(poll: Poll, bloc: Bloc): number {
     0,
   );
   return Math.round(sum * 10) / 10;
+}
+
+const partySejmSeats = (party: Party, clubs: Club[]) =>
+  party.sejmFixed ?? clubs.find((c) => c.id === party.sejmClub)?.seats ?? 0;
+
+/** Od największej łącznej liczby posłów i senatorów; przy remisie decydują posłowie. */
+export function partiesBySeats(clubs: Club[]) {
+  return PARTIES.map((party) => {
+    const seats = partySejmSeats(party, clubs);
+    return { party, seats, total: seats + (party.senators ?? 0) };
+  }).sort((a, b) => b.total - a.total || b.seats - a.seats);
+}
+
+/** Wszystko w sondażu, co nie jest partią; null, gdy sondaż nie podaje takich pozycji. */
+export function pollRest(poll: Poll) {
+  const items = [
+    { label: "Inne partie", value: poll.others },
+    { label: "Niezdecydowani", value: poll.undecided },
+    { label: "Odmowy odpowiedzi", value: poll.refused },
+  ].flatMap(({ label, value }) => (value ? [{ label, value }] : []));
+  if (items.length === 0) return null;
+  const total = Math.round(items.reduce((sum, item) => sum + item.value, 0) * 10) / 10;
+  return { total, items };
 }
 
 export const formatPercent = (v: number) => `${v.toFixed(1).replace(".", ",")}%`;
