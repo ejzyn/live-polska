@@ -3,7 +3,13 @@ import { formatPercent } from "@/lib/politics/seats";
 
 const SCALE = 40;
 
-export function PollBars({ poll, showMissing = true }: { poll: Poll; showMissing?: boolean }) {
+export function PollBars({
+  poll,
+  showMissing = true,
+}: {
+  poll: Pick<Poll, "results">;
+  showMissing?: boolean;
+}) {
   const rows = PARTIES.map((party) => ({ party, value: poll.results[party.id] }))
     .filter((r) => showMissing || r.value !== undefined)
     .sort((a, b) => (b.value ?? -1) - (a.value ?? -1));

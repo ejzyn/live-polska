@@ -1,8 +1,10 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { PageHeading } from "@/components/page-heading";
 import { PollBars } from "@/components/poll-bars";
+import { averageQuery } from "@/lib/average.functions";
 import { PARTIES, POLLS } from "@/lib/politics/data";
 import { blocSupport, formatPercent, pollRest } from "@/lib/politics/seats";
 import { cn } from "@/lib/utils";
@@ -23,11 +25,17 @@ export const Route = createFileRoute("/sondaze")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(averageQuery),
   component: Polls,
+  errorComponent: () => (
+    <p className="mx-auto max-w-6xl px-4 py-24">Nie udało się wczytać sondaży. Odśwież stronę.</p>
+  ),
+  notFoundComponent: () => <p className="mx-auto max-w-6xl px-4 py-24">Nie ma takiej strony.</p>,
 });
 
 function Polls() {
   const { sondaz } = Route.useSearch();
+  const { data: average } = useSuspenseQuery(averageQuery);
   const poll = POLLS.find((p) => p.id === sondaz) ?? POLLS[0];
   if (!poll) return null;
 
@@ -46,9 +54,40 @@ function Polls() {
         </p>
       </PageHeading>
 
+      <section className="mt-8 border-t-4 border-primary pt-4" aria-labelledby="average-title">
+        <h2 id="average-title" className="display text-2xl uppercase sm:text-3xl">
+          Średnia z ostatnich 30 dni
+        </h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Liczba sondaży: {average.pollCount}, od {average.from} do {average.to}. Po odliczeniu
+          niezdecydowanych.
+        </p>
+        {average.live ? null : (
+          <p className="mt-2 text-sm font-semibold">
+            Nie udało się pobrać świeżych danych, pokazujemy wynik zapasowy.
+          </p>
+        )}
+        <div className="mt-4">
+          <PollBars poll={average} showMissing={false} />
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Partia, której nie ma w części sondaży, ma średnią tylko z tych, które ją ujęły.{" "}
+          <a
+            className="link"
+            href="https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_Polish_parliamentary_election"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Źródło: zestawienie sondaży (Wikipedia)
+          </a>
+        </p>
+      </section>
+
+      <h2 className="display mt-16 text-2xl uppercase sm:text-3xl">Pojedyncze sondaże</h2>
+
       <nav
         aria-label="Wybór sondażu"
-        className="mt-8 grid grid-cols-2 gap-px border bg-border lg:grid-cols-4"
+        className="mt-4 grid grid-cols-2 gap-px border bg-border lg:grid-cols-4"
       >
         {POLLS.map((p, i) => (
           <Link

@@ -31,3 +31,4 @@ use the editor.
 
 - Hand-maintained political figures (parties, polls, Senate) live only in `src/lib/politics/data.ts` with date and source, so updates happen in one place.
 - Sejm club counts come from api.sejm.gov.pl through a server function with a bundled fallback, so seats stay current and pages still render when the API is down.
+- The 30-day poll average is parsed from English Wikipedia wikitext in a server function, falling back to the polls in `data.ts`, so it updates itself and the page renders when the source fails.

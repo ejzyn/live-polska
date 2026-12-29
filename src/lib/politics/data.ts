@@ -220,6 +220,8 @@ export interface Poll {
   pollster: string;
   client?: string;
   dates: string;
+  /** Ostatni dzień badania, RRRR-MM-DD. */
+  end: string;
   sample: number;
   sourceLabel: string;
   sourceUrl: string;
@@ -238,6 +240,7 @@ export const POLLS: Poll[] = [
     id: "ipc",
     pollster: "Instytut Badawczy IPC",
     dates: "18–21 grudnia 2026",
+    end: "2026-12-21",
     sample: 960,
     sourceLabel: "zestawienie sondaży (Wikipedia)",
     sourceUrl:
@@ -261,6 +264,7 @@ export const POLLS: Poll[] = [
     pollster: "United Surveys by IBRiS",
     client: "Wirtualna Polska",
     dates: "18–19 grudnia 2026",
+    end: "2026-12-19",
     sample: 1000,
     sourceLabel: "Wirtualna Polska",
     sourceUrl:
@@ -283,6 +287,7 @@ export const POLLS: Poll[] = [
     pollster: "Pollster",
     client: "Super Express",
     dates: "9–10 grudnia 2026",
+    end: "2026-12-10",
     sample: 1044,
     sourceLabel: "Super Express",
     sourceUrl:
@@ -304,6 +309,7 @@ export const POLLS: Poll[] = [
     id: "cbos",
     pollster: "CBOS",
     dates: "30 listopada – 3 grudnia 2026",
+    end: "2026-12-03",
     sample: 1000,
     sourceLabel: "komunikat CBOS",
     sourceUrl: "https://cbos.pl/PL/publikacje/flashe/pliki/2026/fl_044_2026.pdf",
